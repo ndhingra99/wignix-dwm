@@ -68,21 +68,15 @@ static const Layout layouts[] = {
 static char dmenumon[2] = "0"; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_cyan, "-sf", col_gray4, NULL };
 static const char *termcmd[]  = { "st", NULL };
-static const char *brightup[]   = { "xbacklight", "-inc", "10", NULL };
-static const char *brightdown[] = { "xbacklight", "-dec", "10", NULL };
-static const char *volup[]      = { "pactl", "set-sink-volume", "@DEFAULT_SINK@", "+5%", NULL };
-static const char *voldown[]    = { "pactl", "set-sink-volume", "@DEFAULT_SINK@", "-5%", NULL };
-static const char *volmute[]    = { "pactl", "set-sink-mute", "@DEFAULT_SINK@", "toggle", NULL };
-static const char *micmute[]    = { "pactl", "set-source-mute", "@DEFAULT_SOURCE@", "toggle", NULL };
+static const char *volup[]      = { "amixer", "-q", "set", "Master", "5%+", NULL };
+static const char *voldown[]    = { "amixer", "-q", "set", "Master", "5%-", NULL };
+static const char *volmute[]    = { "amixer", "-q", "set", "Master", "toggle", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
-	{ 0,                            XF86XK_MonBrightnessUp,   spawn, {.v = brightup } },
-	{ 0,                            XF86XK_MonBrightnessDown, spawn, {.v = brightdown } },
 	{ 0,                            XF86XK_AudioRaiseVolume,  spawn, {.v = volup } },
 	{ 0,                            XF86XK_AudioLowerVolume,  spawn, {.v = voldown } },
 	{ 0,                            XF86XK_AudioMute,         spawn, {.v = volmute } },
-	{ 0,                            XF86XK_AudioMicMute,      spawn, {.v = micmute } },
 	{ MODKEY,                       XK_d,      spawn,          {.v = dmenucmd } },
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
