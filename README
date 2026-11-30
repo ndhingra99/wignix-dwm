@@ -1,3 +1,14 @@
+wignix-dwm
+==========
+The window manager of WigNix i586 (ThinkPad 770). A fork of dwm 6.8.
+
+Changes: the vanitygaps layouts (vanitygaps.c, spiral by default, 10 px
+gaps), no layout symbol in the bar, Alt+d for dmenu and Alt+Return for st,
+arrow-key focus, volume and brightness keys, Terminus 14 px. The settings
+live in config.h, which is tracked. Packaged as `dwm` in wignix-packages.
+
+The upstream README follows.
+
 dwm - dynamic window manager
 ============================
 dwm is an extremely fast, small, and dynamic window manager for X.
